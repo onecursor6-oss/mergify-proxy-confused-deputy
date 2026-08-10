@@ -1,7 +1,11 @@
 pull_request_rules:
-  - name: BB App installation revocation boundary
+  - name: BB external author copy identity
     conditions:
-      - title = BB app installation revocation canary
+      - title = BB external author copy identity canary
     actions:
-      merge:
-        method: merge
+      copy:
+        branches:
+          - bb-copy-stable-20260810
+        bot_account: "{{ author }}"
+        title: "BB copied by author identity canary"
+        body: "BB_COPY_AUTHOR_IDENTITY_ACTION_20260810_J962"
